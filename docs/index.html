@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#8acae7">
+<title>¡Feliz 2º Aniversario!</title>
+<link rel="preload" href="fuentes/pacifico-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Pacifico;src:url(fuentes/pacifico-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:500;src:url(fuentes/fredoka-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:600;src:url(fuentes/fredoka-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--rosa:#c8596b;--rosa-fuerte:#b4504c;--crema:#fff6e9;--coral:#ee8a8f;--dorado:#e9b95a;--tinta:#6b4a4f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;font-weight:500;color:var(--tinta);
+  background:linear-gradient(#8acae7 0,#b7dde9 34%,#f5e2d6 62%,#f6cfc6 100%) fixed;overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;color:var(--crema);margin:0;line-height:1.15;
+  text-shadow:0 0 0 var(--coral),2px 2px 0 var(--coral),-2px 2px 0 var(--coral),2px -2px 0 var(--coral),-2px -2px 0 var(--coral),0 3px 0 var(--coral),3px 0 0 var(--coral),-3px 0 0 var(--coral),0 -3px 0 var(--coral),0 7px 14px rgba(190,90,100,.35)}
+
+/* Portada: el video */
+.portada{position:relative;height:100svh;min-height:520px;display:grid;place-items:center;overflow:hidden}
+.portada video{height:100%;width:100%;object-fit:cover;display:block;background:#8acae7}
+@media (min-aspect-ratio:3/4){
+  .portada{padding:18px 0}
+  .portada video{width:auto;height:calc(100svh - 36px);min-height:484px;max-width:100%;aspect-ratio:9/16;border-radius:26px;box-shadow:0 18px 50px rgba(120,80,90,.35);border:6px solid var(--crema)}
+}
+.baja{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:9px 18px 7px;border-radius:999px;background:rgba(255,246,233,.92);color:var(--rosa-fuerte);text-decoration:none;font-size:1rem;
+  box-shadow:0 6px 18px rgba(150,80,80,.28);animation:flota 1.8s ease-in-out infinite}
+.baja svg{width:18px;height:18px}
+@keyframes flota{50%{transform:translateY(6px)}}
+
+/* Nubes de fondo */
+.bloque>.nube{position:absolute;pointer-events:none;opacity:.9;z-index:0}
+.n-a{left:-40px;top:30px;width:210px;animation:deriva 16s ease-in-out infinite alternate}
+.n-b{right:-50px;top:220px;width:190px;animation:deriva 20s ease-in-out infinite alternate-reverse}
+@keyframes deriva{to{transform:translateX(34px)}}
+
+section.bloque{position:relative;padding:64px 0 40px;text-align:center}
+.bloque>*{position:relative;z-index:1}
+h2{font-size:clamp(2.1rem,9vw,3.2rem);padding:0 20px}
+.sub{margin:14px auto 0;max-width:30ch;padding:0 22px;font-size:1.15rem;line-height:1.45;color:var(--rosa)}
+
+/* Rollo de fotos */
+.rollo{margin-top:26px;display:flex;align-items:center;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 11vw 34px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rollo::-webkit-scrollbar{display:none}
+.foto{flex:0 0 78vw;max-width:360px;margin:0;scroll-snap-align:center;background:var(--crema);padding:10px 10px 44px;border-radius:6px;
+  box-shadow:0 12px 28px rgba(140,80,80,.28);position:relative;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.foto:nth-child(odd){transform:rotate(-2.2deg)}
+.foto:nth-child(even){transform:rotate(1.8deg)}
+.foto.activa{transform:rotate(0) scale(1.04)}
+.foto img{display:block;width:100%;height:auto;border-radius:3px;background:#f3ddd0}
+.foto::after{content:"";position:absolute;left:50%;bottom:11px;width:24px;height:22px;translate:-50% 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15 1 11.5 1 6.8 1 3.5 3.5 1 6.6 1 8.8 1 10.9 2.2 12 4.1 13.1 2.2 15.2 1 17.4 1 20.5 1 23 3.5 23 6.8 23 11.5 19 15 12 21Z' fill='%23ee6d78'/%3E%3C/svg%3E") center/contain no-repeat}
+.foto::before{content:"";position:absolute;left:50%;top:-12px;width:86px;height:24px;translate:-50% 0;rotate:-3deg;background:rgba(246,197,107,.75);border-radius:2px}
+.puntos{display:flex;justify-content:center;gap:9px;margin-top:2px}
+.puntos button{width:11px;height:11px;padding:0;border:0;border-radius:50%;background:rgba(255,246,233,.75);box-shadow:0 1px 3px rgba(150,80,80,.3);transition:.3s}
+.puntos button[aria-current=true]{background:var(--coral);width:26px;border-radius:8px}
+.puntos button::after{content:"";position:absolute;inset:-12px}
+.puntos button{position:relative}
+
+/* Cierre */
+section.cierre{padding-bottom:0}
+.carta{margin:26px auto 0;width:min(86vw,430px);background:var(--crema);border-radius:22px;padding:30px 24px 28px;box-shadow:0 14px 34px rgba(150,80,80,.25);
+  font-size:1.2rem;line-height:1.55;color:var(--tinta)}
+.carta strong{color:var(--rosa-fuerte);font-weight:600}
+.carta .firma{display:block;margin-top:14px;font-family:Pacifico,cursive;font-size:1.7rem;color:var(--coral)}
+.banco{display:block;width:100%;margin-top:46px;min-height:120px;object-fit:cover}
+
+.corazones{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.corazones i{position:absolute;bottom:-40px;width:var(--t);height:var(--t);left:var(--x);opacity:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15 1 11.5 1 6.8 1 3.5 3.5 1 6.6 1 8.8 1 10.9 2.2 12 4.1 13.1 2.2 15.2 1 17.4 1 20.5 1 23 3.5 23 6.8 23 11.5 19 15 12 21Z' fill='%23f2a0a8'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:sube var(--d) linear var(--r) infinite}
+@keyframes sube{10%{opacity:.8}80%{opacity:.6}100%{transform:translate(var(--dx),-112vh) rotate(25deg);opacity:0}}
+
+.aparece{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1.2)}
+.aparece.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .aparece{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="corazones" aria-hidden="true">
+  <i style="--x:8%;--t:18px;--d:13s;--r:0s;--dx:30px"></i><i style="--x:24%;--t:26px;--d:17s;--r:4s;--dx:-24px"></i>
+  <i style="--x:46%;--t:16px;--d:12s;--r:7s;--dx:20px"></i><i style="--x:66%;--t:24px;--d:16s;--r:2s;--dx:-30px"></i>
+  <i style="--x:84%;--t:20px;--d:14s;--r:9s;--dx:16px"></i><i style="--x:92%;--t:14px;--d:11s;--r:5s;--dx:-18px"></i>
+</div>
+
+<header class="portada">
+  <video id="video" src="aniversario.mp4" poster="portada.jpg" autoplay muted loop playsinline preload="auto"
+         aria-label="Animación: un avioncito cruza el cielo con un cartel que dice «¿Preparada para tu sorpresa?» y trae un regalo. «¡Tu regalo viene en camino!»"></video>
+  <a class="baja" href="#momentos">Nuestros momentos
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </a>
+</header>
+
+<main>
+<section class="bloque" id="momentos">
+  <img class="nube n-a" src="n1_izq.webp" alt="" width="300" height="255">
+  <img class="nube n-b" src="n1_der.webp" alt="" width="256" height="230">
+  <h2 class="aparece">Nuestros momentos</h2>
+  <p class="sub aparece">Dos años de risas, paseos y aventuras juntos.</p>
+
+  <div class="rollo" id="rollo" tabindex="0" aria-label="Rollo de fotos, desliza para ver más">
+    <figure class="foto"><img src="fotos/1.jpg" width="768" height="1024" alt="Los dos abrazados en un mirador de noche, con las luces de la ciudad al fondo"></figure>
+    <figure class="foto"><img src="fotos/2.jpg" width="768" height="1024" loading="lazy" alt="Los dos sonriendo en una lancha con chalecos naranjas"></figure>
+    <figure class="foto"><img src="fotos/3.jpg" width="768" height="1024" loading="lazy" alt="Los dos con el niño en brazos y un perrito de globo amarillo"></figure>
+    <figure class="foto"><img src="fotos/4.jpg" width="1024" height="768" loading="lazy" alt="Selfi de los dos en Finca Margarita, Alegría, Usulután"></figure>
+    <figure class="foto"><img src="fotos/5.jpg" width="768" height="1024" loading="lazy" alt="Los dos sentados juntos en una cena"></figure>
+  </div>
+  <div class="puntos" id="puntos" role="group" aria-label="Elegir foto"></div>
+</section>
+
+<section class="bloque cierre">
+  <h2 class="aparece">¡Feliz 2º Aniversario!</h2>
+  <div class="carta aparece">
+    Gracias por estos <strong>dos años</strong> a tu lado.<br>
+    Mira al cielo… <strong>tu regalo viene en camino.</strong>
+    <span class="firma">Te amo ❤️</span>
+  </div>
+  <img class="banco" src="b1.webp" alt="" width="756" height="454" loading="lazy">
+</section>
+</main>
+
+<script>
+// Video: si el navegador bloquea la reproducción automática, arranca al primer toque.
+const video = document.getElementById('video');
+const intentar = () => video.play().catch(() => {});
+intentar();
+addEventListener('pointerdown', intentar, { once: true });
+
+// Aparición al entrar en pantalla
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visto')), { threshold: .25 });
+document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+
+// Rollo de fotos: puntos, foto activa y avance automático hasta que ella lo toque
+const rollo = document.getElementById('rollo'), puntos = document.getElementById('puntos');
+const fotos = [...rollo.querySelectorAll('.foto')];
+let actual = 0, auto = null, visible = false;
+const ir = i => rollo.scrollTo({ left: fotos[i].offsetLeft - (rollo.clientWidth - fotos[i].offsetWidth) / 2, behavior: 'smooth' });
+fotos.forEach((f, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (i + 1));
+  b.onclick = () => { parar(); ir(i); };
+  puntos.append(b);
+});
+const marcar = i => {
+  actual = i;
+  fotos.forEach((f, k) => f.classList.toggle('activa', k === i));
+  [...puntos.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+};
+const ioFoto = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && marcar(fotos.indexOf(e.target))), { root: rollo, threshold: .6 });
+fotos.forEach(f => ioFoto.observe(f));
+marcar(0);
+const parar = () => { clearInterval(auto); auto = 'detenido'; };
+['pointerdown', 'wheel', 'keydown'].forEach(ev => rollo.addEventListener(ev, parar, { passive: true }));
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(([e]) => {
+  if (auto === 'detenido' || sinMovimiento) return;
+  clearInterval(auto); auto = null;
+  if (e.isIntersecting) auto = setInterval(() => ir((actual + 1) % fotos.length), 3200);
+}, { threshold: .5 }).observe(rollo);
+</script>
+</body>
+</html>
